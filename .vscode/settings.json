@@ -12,14 +12,14 @@
   "editor.wordWrap": "on",
 
   "[latex]": {
-    "editor.tabCompletion": "off",
-    "editor.snippetSuggestions": "none",
+    // "editor.tabCompletion": "off",
+    // "editor.snippetSuggestions": "none",
 
-    "editor.quickSuggestions": {
-      "other": "off",
-      "comments": "off",
-      "strings": "off"
-    },
+    // "editor.quickSuggestions": {
+    //   "other": "off",
+    //   "comments": "off",
+    //   "strings": "off"
+    // },
 
     "editor.suggestOnTriggerCharacters": false,
     "editor.wordBasedSuggestions": "off",
