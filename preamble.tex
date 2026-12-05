@@ -9,20 +9,26 @@
 
 % Font
 \usepackage{libertinus}
-% \usepackage{mathpazo}
 % \usepackage{lmodern}
 
 % Layout
+\usepackage{marginnote}
 \usepackage{geometry}
 \geometry{
   a4paper,
   top=25mm,
   bottom=22mm,
-  left=30mm,
-  right=30mm
+  left=37.5mm,
+  right=22.5mm,    
+  marginparwidth=32.5mm,
+  marginparsep=2mm
 }
+\AtBeginDocument{\reversemarginpar}
 
 \setlength\parindent{0pt} % no spazio quando si va a capo
+
+% Test - Lorem Ipsum
+\usepackage{lipsum}
 
 % Matematica
 \usepackage{mathtools}
@@ -30,11 +36,14 @@
 \usepackage[makeroom]{cancel}
 \usepackage{amssymb}
 \usepackage{faktor} % per il simbolo del quoziente
+\usepackage{mathrsfs}
 
 % Liste e figures
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{placeins}
+\usepackage{tikz}
+\usepackage{float}
 
 \graphicspath{ {./images/} }
 
@@ -55,16 +64,40 @@
 \usepackage[most]{tcolorbox}
 \colorlet{myblue}{blue!70!black}
 \colorlet{myred}{red!70!black}
+\colorlet{mygreen}{green!60!black}
+
+\newtcolorbox{nota}{
+    enhanced,
+    colback=green!3,
+    colupper=mygreen,
+    frame hidden,
+    left=5pt,
+    right=5pt,
+    boxsep=0pt,
+    borderline west={0.8pt}{0pt}{mygreen},
+}
 
 \newtcolorbox{highlight}{
     enhanced,
     colback=blue!3,
     colupper=myblue,
     frame hidden,
-    left=2pt,
-    right=0pt,
-    borderline west={1.5pt}{0pt}{myblue},
+    left=5pt,
+    right=5pt,
+    boxsep=0pt,
+    borderline west={0.8pt}{0pt}{myblue},
 }
+
+\newtcolorbox{nota2}{
+    enhanced,
+    colback=green!3,
+    colupper=mygreen,
+    frame hidden,
+    left=3pt,
+    right=3pt,
+    borderline west={1.5pt}{0pt}{mygreen},
+}
+
 
 % PARAMETRI TCOLORBOX
 
@@ -118,19 +151,61 @@
     % EFFETTI GRAFICI
     % drop shadow,              % aggiunge un'ombra al box
 
+% BOX COLORATO + NOTA A MARGINE
+\NewDocumentEnvironment{marginalcontent}{O{myred} O{-4pt} m}{%
+    % Corpo del testo con linea verticale
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        frame hidden,
+        colback=#1!3,
+        borderline west={1pt}{0pt}{#1},
+        left=5pt,
+        right=5pt,
+        top=#2,
+        bottom=5pt,
+        boxsep=0pt,
+        % before skip=0pt,
+        % after skip=0pt
+    ]
+    % Nota nel margine sinistro
+    \marginnote{%
+        \raggedleft
+        \scriptsize\sffamily
+        \color{#1}
+        #3%
+    }%
+    \noindent
+}{%
+    \end{tcolorbox}
+    \par\addvspace{8pt}%
+}
 
 % Alcune macro
+\usepackage{xparse} % pacchetto per macro
+
 \newcommand{\Sym}{\text{Sym}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Imm}{\operatorname{Imm}}
+\newcommand{\Orb}{\operatorname{Orb}}
 \newcommand{\gen}[1]{\langle #1 \rangle}
-\NewDocumentCommand{\ngen}{m g}{
+\NewDocumentCommand{\ind}{mm}{[#1:#2]}
+\NewDocumentCommand{\ngen}{m g}{a
   \langle\!\langle #1 \rangle\!\rangle_{\IfNoValueTF{#2}{}{#2}}
 }
 \newcommand{\pres}[2]{\langle #1\mid #2 \rangle}
 \newcommand{\mylink}[1]{\href{#1}{[\textbf{link}]}}
-\newcommand{\ZZ}{\mathbb{Z}}
-\newcommand{\NN}{\mathbb{N}}
-\newcommand{\RR}{\mathbb{R}}
-\newcommand{\CC}{\mathbb{C}}
+\ExplSyntaxOn
+\NewDocumentCommand{\ciclo}{m}
+  {
+    \group_begin:
+    \clist_set:Nn \l_tmpa_clist { #1 }
+    ( \clist_use:Nn \l_tmpa_clist { \,\, } )
+    \group_end:
+  }
+\ExplSyntaxOff
 
 
 %  Numerazione teoremi
@@ -144,13 +219,15 @@
 \newtheorem{idea}[teo]{Idea}
 \newtheorem{esercizio}[teo]{Esercizio}
 \newtheorem*{eser*}{Esercizio}
-
+\newtheorem{fatto}[teo]{Fatto}
+\newtheorem*{fatto*}{Fatto}
 
 \theoremstyle{definition}
-\newtheorem{esempio}{Esempio}
-\newtheorem*{esempio*}{Esempio}
 \newtheorem{defin}[teo]{Definizione}
+\newtheorem{esempio}[teo]{Esempio}
+\newtheorem*{esempio*}{Esempio}
 \newtheorem{oss}[teo]{Osservazione}
+
 
 
 % Personalizzazione documento
